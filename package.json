@@ -1,0 +1,45 @@
+{
+  "name": "td-content-ui-js",
+  "private": true,
+  "version": "1.0.1",
+  "description": "Framework-independent template UI renderer for Web and WebView",
+  "type": "module",
+  "main": "./dist/td-content-ui.cjs",
+  "module": "./dist/td-content-ui.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/td-content-ui.js"
+      },
+      "require": {
+        "types": "./dist/types-cjs/index.d.ts",
+        "default": "./dist/td-content-ui.cjs"
+      }
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && rollup -c",
+    "build:release": "npm run build -- --environment CONTENT_UI_RELEASE:1",
+    "release": "npm run build:release && node scripts/release.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit --declaration false --declarationMap false",
+    "test": "npm run build && node --test tests/*.test.mjs && npm run test:types",
+    "test:types": "tsc --noEmit --strict --module node16 tests/types/consumer.mts tests/types/consumer.cts",
+    "build:npm": "npm run build:release && node scripts/prepare-npm.mjs",
+    "pack:npm": "npm run build:npm && node scripts/pack-npm.mjs",
+    "prepack": "node -e \"throw new Error('Use npm run pack:npm to package the public SDK')\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@rollup/plugin-terser": "^1.0.2",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.10.1",
+    "rollup": "^4.52.0",
+    "typescript": "~5.9.3"
+  }
+}

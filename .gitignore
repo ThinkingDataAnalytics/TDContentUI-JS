@@ -1,0 +1,9 @@
+node_modules/
+dist/
+/release/
+.build/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+examples/*.umd.min.js

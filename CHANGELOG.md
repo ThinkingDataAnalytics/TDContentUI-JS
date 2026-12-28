@@ -1,5 +1,9 @@
 # Content UI SDK 更新日志
 
+## v1.0.2 (2026-12-28)
+
+- 修复通过 jsDelivr 或 UNPKG 的包名地址加载 SDK 时报 `exports is not defined`、无法使用 `window.TDContentUI` 的问题。两个 CDN 默认加载 `td-content-ui.umd.min.js`，`main` 继续指向 CommonJS 入口。
+
 ## v1.0.1 (2026-12-25)
 
 - 支持通过 npm 安装 `thinkingdata-content-ui`，可单独调用或配合 Web Strategy 展示弹窗。

@@ -48,6 +48,10 @@ try {
     },
   );
   const load = createRequire(join(work, 'consumer.cjs'));
+  const { main, jsdelivr, unpkg } = load(`${name}/package.json`);
+  assert.equal(main, './td-content-ui.min.cjs');
+  assert.equal(jsdelivr, './td-content-ui.umd.min.js');
+  assert.equal(unpkg, jsdelivr);
   await writeFile(join(work, 'consumer.mjs'), `export * from '${name}';`);
   const esm = await import(pathToFileURL(join(work, 'consumer.mjs')));
   const umd = {};

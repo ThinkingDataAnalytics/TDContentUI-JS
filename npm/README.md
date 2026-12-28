@@ -26,7 +26,7 @@ const handle = contentUI.show({
 ```
 
 CommonJS 可通过 `const { contentUI } = require('thinkingdata-content-ui')` 使用同一接口。
-使用脚本标签时加载包内的 `td-content-ui.umd.min.js`，通过 `TDContentUI.contentUI` 调用。
+使用脚本标签时加载包内的 `td-content-ui.umd.min.js`，通过 `window.TDContentUI.contentUI` 调用。从 v1.0.2 起，jsDelivr 和 UNPKG 在省略文件路径时默认加载此文件。
 AMD 加载器使用 `td-content-ui.amd.min.js`。
 
 ## 与 Web Strategy 配合

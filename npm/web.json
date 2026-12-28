@@ -3,6 +3,8 @@
   "type": "module",
   "main": "./td-content-ui.min.cjs",
   "module": "./td-content-ui.esm.min.js",
+  "jsdelivr": "./td-content-ui.umd.min.js",
+  "unpkg": "./td-content-ui.umd.min.js",
   "types": "./types/index.d.ts",
   "sideEffects": false,
   "exports": {
